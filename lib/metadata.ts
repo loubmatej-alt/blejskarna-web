@@ -10,9 +10,11 @@ type PageMetadata = {
 
 export const defaultSocialImage = "/photos/hero-handwash-v2.png" as const;
 
-export const indexingRobots: Metadata["robots"] = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
-  ? { index: false, follow: false, noarchive: true, nocache: true }
-  : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } };
+export const isSiteIndexable = !process.env.VERCEL_ENV || process.env.SITE_INDEXABLE === "true";
+
+export const indexingRobots: Metadata["robots"] = isSiteIndexable
+  ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } }
+  : { index: false, follow: false, noarchive: true, nocache: true };
 
 export function createPageMetadata({ title, description, path, image = defaultSocialImage }: PageMetadata): Metadata {
   const url = new URL(path, site.url).toString();
@@ -25,4 +27,3 @@ export function createPageMetadata({ title, description, path, image = defaultSo
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
-
