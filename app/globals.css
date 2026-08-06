@@ -914,3 +914,56 @@ h1, h2, h3 { text-wrap: balance; }
   .faq-heading > .button { justify-self: start; margin-bottom: 0; }
   .faq-grid { grid-template-columns: 1fr; }
 }
+
+/* Mobilní čitelnost hero a poptávky */
+.contact-form-hint { display: none; }
+
+@media (max-width: 680px) {
+  .hero-v2-image {
+    object-position: 68% center;
+    opacity: .82;
+    filter: saturate(.95) contrast(1.04);
+  }
+  .hero-v2-shade {
+    background: linear-gradient(90deg, rgba(250,248,242,.95) 0%, rgba(250,248,242,.82) 45%, rgba(250,248,242,.22) 100%);
+  }
+  .hero-info-bar {
+    min-height: 164px;
+    overflow: visible;
+  }
+  .hero-info-bar > span,
+  .hero-info-bar > a {
+    grid-template-columns: 20px minmax(0, 1fr);
+    column-gap: .5rem;
+    padding-inline: .55rem;
+  }
+  .hero-info-bar b {
+    overflow: visible;
+    font-size: .72rem;
+    line-height: 1.25;
+    text-overflow: clip;
+    white-space: normal;
+  }
+  .hero-info-bar small {
+    font-size: .65rem;
+    line-height: 1.25;
+  }
+  .form-page { padding-top: 1.25rem; }
+  .contact-form-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+    padding: .8rem .9rem;
+    color: var(--ink);
+    background: #fff9d8;
+    border: 1px solid #e4d276;
+    border-radius: 12px;
+    font-size: .78rem;
+    line-height: 1.3;
+  }
+  .contact-form-hint span { color: #5f5a45; }
+  .contact-form-hint strong { flex: 0 0 auto; font-size: .78rem; }
+  #poptavkovy-formular { scroll-margin-top: 80px; }
+}

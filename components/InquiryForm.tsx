@@ -46,7 +46,7 @@ export function InquiryForm() {
 
   const formatSize = (bytes: number) => bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} kB` : `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB`;
 
-  return <form className="inquiry-form" onSubmit={handleSubmit(onSubmit)} noValidate encType="multipart/form-data">
+  return <form id="poptavkovy-formular" className="inquiry-form" onSubmit={handleSubmit(onSubmit)} noValidate encType="multipart/form-data">
     <div className="form-section"><span className="form-step">01</span><div><h2>Kontakt na vás</h2><p>Abychom se mohli ozvat s potvrzením nebo návrhem jiného termínu.</p></div></div>
     <div className="form-grid">
       <label>Jméno a příjmení *<input autoComplete="name" {...register("name")} />{field(errors.name?.message)}</label>
