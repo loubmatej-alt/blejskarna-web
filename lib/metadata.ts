@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import { site } from "@/content/site";
+
+type PageMetadata = {
+  title: string;
+  description: string;
+  path: `/${string}` | "/";
+  image?: `/${string}`;
+};
+
+export const defaultSocialImage = "/photos/hero-handwash-v2.png" as const;
+
+export const indexingRobots: Metadata["robots"] = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
+  ? { index: false, follow: false, noarchive: true, nocache: true }
+  : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } };
+
+export function createPageMetadata({ title, description, path, image = defaultSocialImage }: PageMetadata): Metadata {
+  const url = new URL(path, site.url).toString();
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    robots: indexingRobots,
+    openGraph: { type: "website", locale: "cs_CZ", siteName: site.name, title, description, url, images: [{ url: image, alt: `${title} – ${site.name}` }] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
+}
+
