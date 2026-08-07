@@ -9,6 +9,7 @@ import { site } from "@/content/site";
 import { defaultSocialImage, indexingRobots } from "@/lib/metadata";
 import { getSiteStructuredData } from "@/lib/structured-data";
 import "./globals.css";
+import "./comic-theme.css";
 
 const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
 const condensed = Barlow_Condensed({ subsets: ["latin", "latin-ext"], weight: ["600", "700", "800", "900"], variable: "--font-display", display: "swap" });
@@ -32,5 +33,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="cs" className={`${inter.variable} ${condensed.variable}`}><body><a className="skip-link" href="#obsah">Přeskočit na obsah</a><Header /><main id="obsah">{children}</main><Footer /><ChatWidget /><MobileCTA /><StructuredData data={getSiteStructuredData()} /></body></html>;
+  return <html lang="cs" className={`${inter.variable} ${condensed.variable}`}><body className="comic-theme"><a className="skip-link" href="#obsah">Přeskočit na obsah</a><Header /><main id="obsah">{children}</main><Footer /><ChatWidget /><MobileCTA /><StructuredData data={getSiteStructuredData()} /></body></html>;
 }
