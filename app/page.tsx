@@ -13,7 +13,7 @@ import { beforeAfterProjects } from "@/content/projects";
 export default function Home() {
   return <>
     <section className="hero hero-v2">
-      <Image className="hero-v2-image" src="/photos/hero-handwash-v2.png" alt="Ruční mytí černého vozu houbou" fill priority sizes="100vw" />
+      <Image className="hero-v2-image" src="/photos/hero-mustang-handwash.png" alt="Ruční mytí černého klasického Fordu Mustang houbou" fill priority sizes="100vw" />
       <div className="hero-v2-shade" />
       <div className="container hero-v2-content">
         <div className="hero-copy hero-v2-copy"><div className="hero-wordmark" aria-label="Blejskárna Štatl, Brno"><span className="hero-wordmark-script">Blejskárna</span><span className="hero-wordmark-statl">ŠTATL</span><span className="hero-wordmark-city">Brno</span></div><h1>Chytni<br /><em>blejsk.</em></h1><h2>Ruční mytí a péče o auto <mark>v centru Brna.</mark></h2><p>Interiér, exteriér a kompletní péče o váš vůz v podzemních garážích IBC na ulici Příkop.</p><div className="hero-actions"><Link href="/kontakt" className="button button-large">Poptat termín <ArrowRight /></Link><Link href="/cenik" className="button button-large button-outline">Zobrazit ceník</Link></div></div>

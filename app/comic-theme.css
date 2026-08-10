@@ -243,7 +243,7 @@
   .comic-theme .site-header { box-shadow: 0 3px 0 var(--comic-yellow); }
   .comic-theme .hero-v2 { min-height: 760px; margin: 8px; box-shadow: 6px 6px 0 var(--comic-ink); }
   .comic-theme .hero-v2::after { top: 2.5%; right: 2%; width: 88px; font-size: 1.08rem; filter: drop-shadow(3px 4px 0 var(--comic-ink)); }
-  .comic-theme .hero-v2-image { opacity: .9; object-position: 70% center; }
+  .comic-theme .hero-v2-image { opacity: .9; object-position: 82% center; }
   .comic-theme .hero-v2-shade { background: linear-gradient(90deg,rgba(255,250,240,.94),rgba(255,250,240,.72) 58%,rgba(255,250,240,.16)); }
   .comic-theme .hero-v2-content { padding-top: 4.25rem; }
   .comic-theme .hero-v2-copy h1 { text-shadow: 2px 2px 0 white,4px 4px 0 var(--comic-yellow); }

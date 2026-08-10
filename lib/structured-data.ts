@@ -20,7 +20,7 @@ export function getSiteStructuredData(): Record<string, unknown> {
         description: site.description,
         url: site.url,
         logo: absoluteUrl("/brand/logo.png"),
-        image: [absoluteUrl("/photos/hero-handwash-v2.png"), absoluteUrl("/photos/prostory-blejskarna.jpg"), absoluteUrl("/photos/realizace-1.jpg")],
+        image: [absoluteUrl("/photos/hero-mustang-handwash.png"), absoluteUrl("/photos/prostory-blejskarna.jpg"), absoluteUrl("/photos/realizace-1.jpg")],
         telephone: contact.phone,
         email: contact.email,
         taxID: contact.ico,
@@ -60,4 +60,3 @@ export function getSiteStructuredData(): Record<string, unknown> {
     ],
   };
 }
-

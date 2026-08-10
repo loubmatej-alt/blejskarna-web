@@ -8,7 +8,7 @@ type PageMetadata = {
   image?: `/${string}`;
 };
 
-export const defaultSocialImage = "/photos/hero-handwash-v2.png" as const;
+export const defaultSocialImage = "/photos/hero-mustang-handwash.png" as const;
 
 export const isSiteIndexable = !process.env.VERCEL_ENV || process.env.SITE_INDEXABLE === "true";
 
