@@ -17,6 +17,7 @@ export const inquirySchema = z.object({
   petHair: z.boolean().optional(),
   note: z.string().max(1500, "Poznámka může mít nejvýše 1 500 znaků.").optional(),
   privacy: z.boolean().refine(Boolean, "Pro odeslání je nutný souhlas se zpracováním údajů."),
+  marketing: z.boolean().optional(),
   website: z.string().max(0).optional(),
 }).superRefine((data, ctx) => {
   if (data.pickupDate < data.handoverDate) {

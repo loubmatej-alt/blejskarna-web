@@ -197,6 +197,8 @@ button, input, select, textarea { font: inherit; }
 .upload small { display: block; color: var(--muted); font-weight: 500; }
 .upload input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .privacy { margin: 1.2rem 0 .3rem; align-items: flex-start !important; }
+.privacy a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.marketing-consent { margin: .7rem 0 1rem; align-items: flex-start !important; color: var(--muted); }
 .form-notice { display: flex; gap: 1rem; margin: 1.5rem 0; padding: 1rem; background: #fff2d5; border-radius: var(--radius-sm); }
 .form-notice svg { flex: 0 0 auto; color: #8f5600; }
 .form-notice p { margin: 0; }

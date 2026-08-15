@@ -18,7 +18,7 @@ export function InquiryForm() {
   const [photoError, setPhotoError] = useState("");
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<InquiryData>({
     resolver: zodResolver(inquirySchema),
-    defaultValues: { service: params.get("sluzba") || "", privacy: false, petHair: false, website: "" },
+    defaultValues: { service: params.get("sluzba") || "", privacy: false, marketing: false, petHair: false, website: "" },
   });
 
   const onSubmit = async (data: InquiryData, event?: React.BaseSyntheticEvent) => {
@@ -74,7 +74,8 @@ export function InquiryForm() {
     {photoError && <div className="upload-error" role="alert"><AlertCircle />{photoError}</div>}
     {selectedPhotos.length > 0 && <div className="upload-success" role="status" aria-live="polite"><div className="upload-success-head"><CheckCircle2 /><strong>{selectedPhotos.length === 1 ? "Fotografie je připravená k odeslání" : `${selectedPhotos.length} fotografie jsou připravené k odeslání`}</strong></div><ul>{selectedPhotos.map((file) => <li key={`${file.name}-${file.lastModified}`}><FileImage /><span title={file.name}>{file.name}</span><small>{formatSize(file.size)}</small></li>)}</ul></div>}
     <label className="honeypot" aria-hidden="true">Web<input tabIndex={-1} autoComplete="off" {...register("website")} /></label>
-    <label className="check privacy"><input type="checkbox" {...register("privacy")} /><span>Souhlasím se zpracováním osobních údajů pro vyřízení této poptávky. *</span></label>{field(errors.privacy?.message)}
+    <label className="check privacy"><input type="checkbox" {...register("privacy")} /><span>Beru na vědomí <a href="/ochrana-osobnich-udaju" target="_blank">zásady ochrany osobních údajů</a> pro vyřízení této poptávky. *</span></label>{field(errors.privacy?.message)}
+    <label className="check marketing-consent"><input type="checkbox" {...register("marketing")} /><span>Chci občas dostat e-mailem novinky, akce a nabídky Blejskárny. Souhlas je dobrovolný a můžu ho kdykoli odvolat.</span></label>
     <div className="form-notice"><CheckCircle2 /><p><strong>Tohle ještě není rezervace.</strong><br />Odesláním formuláře nevzniká závazná rezervace. Termín vám potvrdíme telefonicky nebo e-mailem.</p></div>
     {serverError && <div className="server-error" role="alert">{serverError}</div>}
     <button className="button button-large submit" disabled={isSubmitting}>{isSubmitting ? <><LoaderCircle className="spin" /> Odesílám…</> : "Odeslat požadavek"}</button>

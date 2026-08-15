@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
       name: form.get("name"), phone: form.get("phone"), email: form.get("email"), service: form.get("service"), vehicle: form.get("vehicle"),
       vehicleSize: form.get("vehicleSize") || undefined, dirtLevel: form.get("dirtLevel") || undefined, handoverDate: form.get("handoverDate"),
       handoverWindow: form.get("handoverWindow"), pickupDate: form.get("pickupDate"), pickupTime: form.get("pickupTime"),
-      petHair: form.get("petHair") === "true" || form.get("petHair") === "on", note: form.get("note") || undefined, privacy: form.get("privacy") === "true" || form.get("privacy") === "on", website: "",
+      petHair: form.get("petHair") === "true" || form.get("petHair") === "on", note: form.get("note") || undefined, privacy: form.get("privacy") === "true" || form.get("privacy") === "on", marketing: form.get("marketing") === "true" || form.get("marketing") === "on", website: "",
     });
     if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0]?.message || "Zkontrolujte zadané údaje." }, { status: 400 });
 
@@ -56,7 +56,8 @@ export async function POST(request: NextRequest) {
     }
     const d = parsed.data;
     const resend = new Resend(key);
-    const rows = [["Zákazník", d.name], ["Telefon", d.phone], ["E-mail", d.email], ["Služba", d.service], ["Vozidlo", d.vehicle], ["Velikost", d.vehicleSize || "neuvedeno"], ["Předání", `${d.handoverDate}, ${d.handoverWindow}`], ["Vyzvednutí", `${d.pickupDate}, nejpozději ${d.pickupTime}`], ["Znečištění", d.dirtLevel || "neuvedeno"], ["Zvířecí chlupy", d.petHair ? "ano" : "ne"], ["Poznámka", d.note || "—"]];
+    const receivedAt = new Intl.DateTimeFormat("cs-CZ", { dateStyle: "long", timeStyle: "medium", timeZone: "Europe/Prague" }).format(new Date());
+    const rows = [["Zákazník", d.name], ["Telefon", d.phone], ["E-mail", d.email], ["Služba", d.service], ["Vozidlo", d.vehicle], ["Velikost", d.vehicleSize || "neuvedeno"], ["Předání", `${d.handoverDate}, ${d.handoverWindow}`], ["Vyzvednutí", `${d.pickupDate}, nejpozději ${d.pickupTime}`], ["Znečištění", d.dirtLevel || "neuvedeno"], ["Zvířecí chlupy", d.petHair ? "ano" : "ne"], ["Poznámka", d.note || "—"], ["Akční e-maily", d.marketing ? "ANO – zákazník udělil dobrovolný souhlas" : "NE"], ["Přijato", receivedAt]];
     const html = `<h1>Nová poptávka</h1><table>${rows.map(([k, v]) => `<tr><th align="left">${escapeHtml(k)}</th><td>${escapeHtml(v)}</td></tr>`).join("")}</table><p>Odesláním nevznikla potvrzená rezervace.</p>`;
     const result = await resend.emails.send({ from, to: recipient, replyTo: d.email, subject: `Nová poptávka – ${d.service} – ${d.handoverDate}`, html, attachments });
     if (result.error) {
@@ -64,7 +65,8 @@ export async function POST(request: NextRequest) {
       if (result.error.statusCode === 403) return NextResponse.json({ error: "Testovací účet Resendu nemůže poslat e-mail na tuto adresu. Ověřte v Resendu vlastní doménu nebo použijte adresu vlastníka účtu." }, { status: 502 });
       throw new Error("Resend delivery failed");
     }
-    const confirmation = await resend.emails.send({ from, to: d.email, subject: "Poptávku jsme přijali – Blejskárna Štatl", html: `<p>Dobrý den, ${escapeHtml(d.name)},</p><p>požadavek jsme přijali. Termín zatím není potvrzený. Ozveme se vám po kontrole kapacity.</p><p>Blejskárna Štatl</p>` });
+    const marketingNote = d.marketing ? `<p>Zároveň jsme zaznamenali váš dobrovolný souhlas se zasíláním novinek a akcí Blejskárny. Souhlas můžete kdykoli odvolat odpovědí na tento e-mail nebo na adrese blejskarnastatl@gmail.com.</p>` : "";
+    const confirmation = await resend.emails.send({ from, to: d.email, subject: "Poptávku jsme přijali – Blejskárna Štatl", html: `<p>Dobrý den, ${escapeHtml(d.name)},</p><p>požadavek jsme přijali. Termín zatím není potvrzený. Ozveme se vám po kontrole kapacity.</p>${marketingNote}<p>Blejskárna Štatl</p>` });
     if (confirmation.error) console.error("[Poptávka] Potvrzení zákazníkovi se nepodařilo:", confirmation.error.name, confirmation.error.statusCode);
     return NextResponse.json({ ok: true });
   } catch (error) { console.error("[Poptávka] Odeslání selhalo:", error instanceof Error ? error.message : "neznámá chyba"); return NextResponse.json({ error: "Požadavek se nepodařilo bezpečně odeslat. Zkuste to prosím znovu." }, { status: 500 }); }
