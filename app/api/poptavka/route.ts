@@ -66,7 +66,7 @@ export async function POST(request: NextRequest) {
       throw new Error("Resend delivery failed");
     }
     const marketingNote = d.marketing ? `<p>Zároveň jsme zaznamenali váš dobrovolný souhlas se zasíláním novinek a akcí Blejskárny. Souhlas můžete kdykoli odvolat odpovědí na tento e-mail nebo na adrese blejskarnastatl@gmail.com.</p>` : "";
-    const confirmation = await resend.emails.send({ from, to: d.email, subject: "Poptávku jsme přijali – Blejskárna Štatl", html: `<p>Dobrý den, ${escapeHtml(d.name)},</p><p>požadavek jsme přijali. Termín zatím není potvrzený. Ozveme se vám po kontrole kapacity.</p>${marketingNote}<p>Blejskárna Štatl</p>` });
+    const confirmation = await resend.emails.send({ from, to: d.email, replyTo: recipient, subject: "Poptávku jsme přijali – Blejskárna Štatl", html: `<p>Dobrý den, ${escapeHtml(d.name)},</p><p>požadavek jsme přijali. Termín zatím není potvrzený. Ozveme se vám po kontrole kapacity.</p>${marketingNote}<p>Blejskárna Štatl</p>` });
     if (confirmation.error) console.error("[Poptávka] Potvrzení zákazníkovi se nepodařilo:", confirmation.error.name, confirmation.error.statusCode);
     return NextResponse.json({ ok: true });
   } catch (error) { console.error("[Poptávka] Odeslání selhalo:", error instanceof Error ? error.message : "neznámá chyba"); return NextResponse.json({ error: "Požadavek se nepodařilo bezpečně odeslat. Zkuste to prosím znovu." }, { status: 500 }); }
