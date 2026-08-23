@@ -31,6 +31,9 @@ export default function PrivacyPage() {
       <h2>Komu mohou být údaje zpřístupněny</h2>
       <p>Údaje zpracovává správce a jeho pověření pracovníci. Pro provoz webu a doručení e-mailu využíváme poskytovatele technických služeb Vercel a Resend, kteří vystupují jako naši zpracovatelé v rozsahu potřebném k poskytnutí těchto služeb. Údaje neprodáváme třetím stranám.</p>
 
+      <h2>Anonymní statistiky návštěvnosti</h2>
+      <p>Pro základní přehled o návštěvnosti používáme Vercel Web Analytics. Služba zpracovává agregované technické údaje, například navštívenou stránku, přibližnou zemi, typ zařízení, prohlížeč a zdroj návštěvy. Standardní měření nepoužívá cookies ani trvalé osobní identifikátory a neslouží k individuálnímu profilování návštěvníků.</p>
+
       <h2>Vaše práva</h2>
       <p>Máte právo požadovat přístup k osobním údajům, jejich opravu nebo výmaz, omezení zpracování a v příslušných případech přenositelnost údajů či vznést námitku. Udělený souhlas můžete kdykoli odvolat. Se žádostí se obraťte na <a href={`mailto:${contact.email}`}>{contact.email}</a>. Máte také právo podat stížnost u Úřadu pro ochranu osobních údajů na <a href="https://uoou.gov.cz/" target="_blank" rel="noreferrer">uoou.gov.cz</a>.</p>
 

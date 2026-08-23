@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileCTA } from "@/components/MobileCTA";
@@ -33,5 +34,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="cs" className={`${inter.variable} ${condensed.variable}`}><body className="comic-theme"><a className="skip-link" href="#obsah">Přeskočit na obsah</a><Header /><main id="obsah">{children}</main><Footer /><ChatWidget /><MobileCTA /><StructuredData data={getSiteStructuredData()} /></body></html>;
+  return <html lang="cs" className={`${inter.variable} ${condensed.variable}`}><body className="comic-theme"><a className="skip-link" href="#obsah">Přeskočit na obsah</a><Header /><main id="obsah">{children}</main><Footer /><ChatWidget /><MobileCTA /><StructuredData data={getSiteStructuredData()} /><Analytics /></body></html>;
 }
