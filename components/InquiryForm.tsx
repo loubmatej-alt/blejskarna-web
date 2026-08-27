@@ -70,7 +70,7 @@ export function InquiryForm() {
       <label>Datum vyzvednutí *<input type="date" min={new Date().toISOString().split("T")[0]} {...register("pickupDate")} />{field(errors.pickupDate?.message)}</label>
       <label>Nejzazší čas vyzvednutí *<select {...register("pickupTime")}><option value="">Vyberte čas</option>{pickupTimes.map((t) => <option key={t}>{t}</option>)}</select>{field(errors.pickupTime?.message)}</label>
     </div>
-    {handoverDate && handoverWindow && <div className="availability-note" role="status" aria-live="polite"><CheckCircle2 /><p><strong>Super, termín máme zaznamenaný!</strong><br />Teď už jen ověříme kapacitu a následně vám ho potvrdíme telefonicky nebo e-mailem.</p></div>}
+    {handoverDate && handoverWindow && <div className="availability-note" role="status" aria-live="polite"><CheckCircle2 /><p><strong>Super, ve vámi zvoleném termínu máme ještě volno!</strong></p></div>}
     <div className="form-section"><span className="form-step">04</span><div><h2>Ještě něco?</h2><p>Fotografie nám pomůžou odhadnout rozsah. Nejsou povinné.</p></div></div>
     <label>Poznámka<textarea rows={5} placeholder="Doplňkové služby, stav vozu nebo vaše přání…" {...register("note")} />{field(errors.note?.message)}</label>
     <label className={`upload${selectedPhotos.length ? " has-files" : ""}`}><ImagePlus /><span><strong>{selectedPhotos.length ? "Změnit vybrané fotografie" : "Přiložit fotografie"}</strong><small>Nejvýše 3 soubory JPG, PNG nebo WEBP, každý do 5 MB.</small></span><input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple onChange={onPhotosChange} /></label>

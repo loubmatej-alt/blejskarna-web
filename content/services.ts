@@ -53,5 +53,17 @@ export const inquiryServices = [
 ] as const;
 
 // Časová okna formuláře upravujte zde, ne uvnitř komponenty.
-export const handoverWindows = ["7:00–8:00", "8:00–9:00", "9:00–10:00", "dle individuální domluvy"] as const;
+export const handoverWindows = [
+  "7:00–8:00",
+  "8:00–9:00",
+  "9:00–10:00",
+  "10:00–11:00",
+  "11:00–12:00",
+  "12:00–13:00",
+  "13:00–14:00",
+  "14:00–15:00",
+  "15:00–16:00",
+  "16:00–17:00",
+  "dle individuální domluvy",
+] as const;
 export const pickupTimes = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "dle individuální domluvy"] as const;
