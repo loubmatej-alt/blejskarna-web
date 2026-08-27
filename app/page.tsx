@@ -6,17 +6,20 @@ import { BeforeAfterSlider } from "@/components/BeforeAfterSlider";
 import { SectionTitle } from "@/components/SectionTitle";
 import { ServiceCards } from "@/components/ServiceCards";
 import { FaqSection } from "@/components/FaqSection";
+import { StructuredData } from "@/components/StructuredData";
 import { contact } from "@/content/contact";
 import { openingHours } from "@/content/opening-hours";
 import { beforeAfterProjects } from "@/content/projects";
+import { getFaqStructuredData } from "@/lib/structured-data";
 
 export default function Home() {
   return <>
+    <StructuredData data={getFaqStructuredData()} />
     <section className="hero hero-v2">
       <Image className="hero-v2-image" src="/photos/hero-mustang-handwash.png" alt="Ruční mytí černého klasického Fordu Mustang houbou" fill priority sizes="100vw" />
       <div className="hero-v2-shade" />
       <div className="container hero-v2-content">
-        <div className="hero-copy hero-v2-copy"><div className="hero-wordmark" aria-label="Blejskárna Štatl, Brno"><span className="hero-wordmark-script">Blejskárna</span><span className="hero-wordmark-statl">ŠTATL</span><span className="hero-wordmark-city">Brno</span></div><h1>Chytni<br /><em>blejsk.</em></h1><h2>Ruční mytí a péče o auto <mark>v centru Brna.</mark></h2><p>Interiér, exteriér a kompletní péče o váš vůz v podzemních garážích IBC na ulici Příkop.</p><div className="hero-actions"><Link href="/kontakt" className="button button-large">Poptat termín <ArrowRight /></Link><Link href="/cenik" className="button button-large button-outline">Zobrazit ceník</Link></div></div>
+        <div className="hero-copy hero-v2-copy"><div className="hero-wordmark" aria-label="Blejskárna Štatl, Brno"><span className="hero-wordmark-script">Blejskárna</span><span className="hero-wordmark-statl">ŠTATL</span><span className="hero-wordmark-city">Brno</span></div><h1><span className="hero-seo-kicker">Ruční mytí aut Brno</span><span className="hero-claim-line">Chytni</span><em className="hero-claim-line">blejsk.</em></h1><h2>Ruční mytí a péče o auto <mark>v centru Brna.</mark></h2><p>Interiér, exteriér a kompletní péče o váš vůz v podzemních garážích IBC na ulici Příkop.</p><div className="hero-actions"><Link href="/kontakt" className="button button-large">Poptat termín <ArrowRight /></Link><Link href="/cenik" className="button button-large button-outline">Zobrazit ceník</Link></div></div>
       </div>
       <div className="container hero-info-bar"><a href={contact.directionsUrl} target="_blank" rel="noreferrer"><MapPin /> <b>Příkop 4</b><small>Spustit trasu</small></a><span className="hero-contact-fact"><Phone /> <b><a href={contact.phoneHref}>{contact.phone}</a></b><small><a href={contact.whatsapp} target="_blank" rel="noreferrer">Napsat na WhatsApp</a></small></span><span><Clock3 /> <b>Po–Pá 7:00–17:00</b><small>So dle domluvy</small></span><span><ParkingCircle /> <b>Podzemní garáže IBC</b><small>Výjezd zdarma</small></span></div>
     </section>

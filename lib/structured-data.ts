@@ -1,6 +1,7 @@
 import { contact } from "@/content/contact";
 import { googleReviews } from "@/content/reviews";
-import { services } from "@/content/services";
+import { faq } from "@/content/faq";
+import { homepageServices, services } from "@/content/services";
 import { site } from "@/content/site";
 
 const absoluteUrl = (path: string) => new URL(path, site.url).toString();
@@ -57,6 +58,95 @@ export function getSiteStructuredData(): Record<string, unknown> {
         inLanguage: "cs-CZ",
         publisher: { "@id": businessId },
       },
+    ],
+  };
+}
+
+type Breadcrumb = {
+  name: string;
+  path: `/${string}` | "/";
+};
+
+const getBreadcrumbNode = (items: Breadcrumb[]) => ({
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    item: absoluteUrl(item.path),
+  })),
+});
+
+export function getBreadcrumbStructuredData(items: Breadcrumb[]): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    ...getBreadcrumbNode(items),
+  };
+}
+
+export function getFaqStructuredData(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${site.url}/#faq`,
+    url: site.url,
+    inLanguage: "cs-CZ",
+    mainEntity: faq.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+export function getServicesPageStructuredData(): Record<string, unknown> {
+  const pageUrl = absoluteUrl("/sluzby");
+  const serviceTypes = {
+    interier: "Čištění interiéru a tepování auta v Brně",
+    komplet: "Kompletní čištění interiéru a exteriéru auta v Brně",
+    exterier: "Ruční mytí auta v Brně",
+    detailing: "Detailing auta a keramická ochrana laku v Brně",
+  } as const;
+  const serviceNodes = homepageServices.map((service) => ({
+    "@type": "Service",
+    "@id": `${site.url}/#service-${service.id}`,
+    name: service.name,
+    serviceType: serviceTypes[service.id],
+    description: service.short,
+    url: `${absoluteUrl("/kontakt")}?sluzba=${service.id}`,
+    provider: { "@id": `${site.url}/#business` },
+    areaServed: { "@type": "City", name: "Brno" },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "CZK",
+      ...(service.id === "detailing" ? { description: "Cena dle rozsahu a individuální domluvy" } : { price: service.priceValue }),
+      url: `${absoluteUrl("/kontakt")}?sluzba=${service.id}`,
+    },
+  }));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      getBreadcrumbNode([{ name: "Úvod", path: "/" }, { name: "Služby", path: "/sluzby" }]),
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#page`,
+        url: pageUrl,
+        name: "Ruční mytí a čištění aut v Brně",
+        description: "Ruční mytí auta, čištění interiéru, tepování, detailing a keramická ochrana laku v centru Brna.",
+        inLanguage: "cs-CZ",
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${site.url}/#business` },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: serviceNodes.map((service, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            item: { "@id": service["@id"] },
+          })),
+        },
+      },
+      ...serviceNodes,
     ],
   };
 }
