@@ -42,6 +42,16 @@ export const homepageServices = [
   },
 ] as const;
 
+// Volby v poptávkovém formuláři zahrnují také služby naceněné podle rozsahu.
+export const inquiryServices = [
+  ...homepageServices,
+  {
+    id: "individualni",
+    name: "Individuální požadavky (vosk, keramika, …)",
+    price: "dle domluvy",
+  },
+] as const;
+
 // Časová okna formuláře upravujte zde, ne uvnitř komponenty.
 export const handoverWindows = ["7:00–8:00", "8:00–9:00", "9:00–10:00", "dle individuální domluvy"] as const;
 export const pickupTimes = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00", "dle individuální domluvy"] as const;

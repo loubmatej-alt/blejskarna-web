@@ -202,6 +202,9 @@ button, input, select, textarea { font: inherit; }
 .form-notice { display: flex; gap: 1rem; margin: 1.5rem 0; padding: 1rem; background: #fff2d5; border-radius: var(--radius-sm); }
 .form-notice svg { flex: 0 0 auto; color: #8f5600; }
 .form-notice p { margin: 0; }
+.availability-note { display: flex; align-items: flex-start; gap: .75rem; grid-column: 1 / -1; margin-top: 1rem; padding: .9rem 1rem; color: #244c1d; background: #f1f8ed; border: 1px solid #b8d7ab; border-radius: 12px; font-size: .92rem; }
+.availability-note svg { flex: 0 0 auto; width: 20px; height: 20px; margin-top: .1rem; color: #4a8a38; }
+.availability-note p { margin: 0; }
 .server-error { margin: 1rem 0; padding: 1rem; background: #ffe4df; color: #8c1e18; border-radius: var(--radius-sm); }
 .submit { width: 100%; }
 .submit:disabled { opacity: .65; cursor: wait; }

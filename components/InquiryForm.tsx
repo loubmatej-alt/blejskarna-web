@@ -5,7 +5,7 @@ import { AlertCircle, CheckCircle2, FileImage, ImagePlus, LoaderCircle } from "l
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChangeEvent, useState } from "react";
 import { useForm } from "react-hook-form";
-import { handoverWindows, pickupTimes, services } from "@/content/services";
+import { handoverWindows, inquiryServices, pickupTimes } from "@/content/services";
 import { InquiryData, inquirySchema } from "@/lib/inquiry";
 
 const field = (error?: string) => error ? <span className="field-error"><AlertCircle size={15} />{error}</span> : null;
@@ -16,10 +16,12 @@ export function InquiryForm() {
   const [serverError, setServerError] = useState("");
   const [selectedPhotos, setSelectedPhotos] = useState<File[]>([]);
   const [photoError, setPhotoError] = useState("");
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<InquiryData>({
+  const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm<InquiryData>({
     resolver: zodResolver(inquirySchema),
     defaultValues: { service: params.get("sluzba") || "", privacy: false, marketing: false, petHair: false, website: "" },
   });
+  const handoverDate = watch("handoverDate");
+  const handoverWindow = watch("handoverWindow");
 
   const onSubmit = async (data: InquiryData, event?: React.BaseSyntheticEvent) => {
     setServerError("");
@@ -53,9 +55,9 @@ export function InquiryForm() {
       <label>Telefon *<input type="tel" autoComplete="tel" placeholder="+420 601 006 076" {...register("phone")} />{field(errors.phone?.message)}</label>
       <label className="span-2">E-mail *<input type="email" autoComplete="email" {...register("email")} />{field(errors.email?.message)}</label>
     </div>
-    <div className="form-section"><span className="form-step">02</span><div><h2>Auto a služba</h2><p>Vyberte hlavní balíček. Doplňky můžete napsat do poznámky.</p></div></div>
+    <div className="form-section"><span className="form-step">02</span><div><h2>Auto a služba</h2><p>Vyberte službu. Doplňky můžete napsat do poznámky.</p></div></div>
     <div className="form-grid">
-      <label>Požadovaná služba *<select {...register("service")}><option value="">Vyberte službu</option>{services.map((s) => <option value={s.id} key={s.id}>{s.name} – {s.price}</option>)}</select>{field(errors.service?.message)}</label>
+      <label>Požadovaná služba *<select {...register("service")}><option value="">Vyberte službu</option>{inquiryServices.map((s) => <option value={s.id} key={s.id}>{s.name} – {s.price}</option>)}</select>{field(errors.service?.message)}</label>
       <label>Značka a model vozidla *<input placeholder="Např. Škoda Octavia" {...register("vehicle")} />{field(errors.vehicle?.message)}</label>
       <label>Velikost vozu<select {...register("vehicleSize")}><option value="">Nevím / neuvedeno</option><option>běžný osobní vůz</option><option>vyšší třída / SUV / MPV / crossover / pick-up</option><option>VAN / offroad</option></select></label>
       <label>Míra znečištění<select {...register("dirtLevel")}><option value="">Nevím / běžné</option><option>lehké</option><option>střední</option><option>silné</option></select></label>
@@ -68,6 +70,7 @@ export function InquiryForm() {
       <label>Datum vyzvednutí *<input type="date" min={new Date().toISOString().split("T")[0]} {...register("pickupDate")} />{field(errors.pickupDate?.message)}</label>
       <label>Nejzazší čas vyzvednutí *<select {...register("pickupTime")}><option value="">Vyberte čas</option>{pickupTimes.map((t) => <option key={t}>{t}</option>)}</select>{field(errors.pickupTime?.message)}</label>
     </div>
+    {handoverDate && handoverWindow && <div className="availability-note" role="status" aria-live="polite"><CheckCircle2 /><p><strong>Super, termín máme zaznamenaný!</strong><br />Teď už jen ověříme kapacitu a následně vám ho potvrdíme telefonicky nebo e-mailem.</p></div>}
     <div className="form-section"><span className="form-step">04</span><div><h2>Ještě něco?</h2><p>Fotografie nám pomůžou odhadnout rozsah. Nejsou povinné.</p></div></div>
     <label>Poznámka<textarea rows={5} placeholder="Doplňkové služby, stav vozu nebo vaše přání…" {...register("note")} />{field(errors.note?.message)}</label>
     <label className={`upload${selectedPhotos.length ? " has-files" : ""}`}><ImagePlus /><span><strong>{selectedPhotos.length ? "Změnit vybrané fotografie" : "Přiložit fotografie"}</strong><small>Nejvýše 3 soubory JPG, PNG nebo WEBP, každý do 5 MB.</small></span><input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple onChange={onPhotosChange} /></label>

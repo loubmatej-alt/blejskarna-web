@@ -19,7 +19,7 @@
   background: rgba(255,250,240,.97);
   box-shadow: 0 4px 0 rgba(255,210,31,.9);
 }
-.comic-theme .logo-link { transform: rotate(-1.5deg); }
+.comic-theme .logo-link { align-self: flex-start; margin-top: 3px; transform: rotate(-1.5deg); }
 .comic-theme .desktop-nav { font-weight: 850; letter-spacing: .035em; }
 .comic-theme .desktop-nav a::after { height: 4px; bottom: -9px; background: var(--comic-red); transform: skewX(-18deg); }
 .comic-theme .menu-button { border: 2px solid var(--comic-ink); box-shadow: 3px 3px 0 var(--comic-ink); }
@@ -203,7 +203,8 @@
 .comic-theme .inquiry-form select,
 .comic-theme .inquiry-form textarea { border: 1px solid #9f998b; border-radius: 4px; }
 .comic-theme .upload,
-.comic-theme .form-notice { border: 2px solid var(--comic-ink); border-radius: 4px; }
+.comic-theme .form-notice,
+.comic-theme .availability-note { border: 2px solid var(--comic-ink); border-radius: 4px; }
 .comic-theme .form-aside { background: var(--comic-yellow); }
 .comic-theme .contact-form-hint { border: 2px solid var(--comic-ink); border-radius: 4px; box-shadow: 3px 3px 0 var(--comic-ink); }
 
